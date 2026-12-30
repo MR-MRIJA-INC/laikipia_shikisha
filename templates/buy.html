@@ -1,41 +1,751 @@
-{% extends "layout.html" %}
-{% block content %}
-<div class="buy-confirm">
-    <h2>Buy {{ product.name }}</h2>
+<!DOCTYPE html>
+<html lang="en">
 
-    <div class="product-detail">
-        <img src="{{ url_for('static', filename=product.image) }}" alt="{{ product.name }}" class="main-image">
-        <p><strong>Price:</strong> Ksh {{ "%.2f"|format(product.price) }}</p>
-        <p><strong>Description:</strong> {{ product.description }}</p>
-    </div>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <form method="POST" class="buy-form">
-        <label for="quantity"><strong>Quantity:</strong></label>
-        <input type="number" name="quantity" id="quantity" value="1" min="1" required>
+    <title>Checkout | Laikipia Shikisha</title>
 
-        <label for="color"><strong>Choose Color:</strong></label>
-        <select name="color" id="color">
-            <option value="red">Red</option>
-            <option value="blue">Blue</option>
-            <option value="black">Black</option>
-        </select>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-        <label for="size"><strong>Choose Size:</strong></label>
-        <select name="size" id="size">
-            <option value="small">Small</option>
-            <option value="medium">Medium</option>
-            <option value="large">Large</option>
-        </select>
+    <style>
 
-        <label for="payment_method"><strong>Payment Method:</strong></label>
-        <select name="payment_method" id="payment_method" required>
-            <option value="mpesa">MPESA</option>
-            <option value="airtel">Airtel Money</option>
-            <option value="bank">Bank Transfer</option>
-        </select>
+        :root {
+            --bg: #10121c;
+            --card: #191c29;
+            --card-light: #202435;
+            --purple: #9165f5;
+            --teal: #35d6bd;
+            --white: #f7f7fb;
+            --muted: #999eb2;
+            --border: rgba(255,255,255,0.08);
+        }
 
-        <button type="submit" class="btn btn-success">✅ Place Order</button>
-        <a href="{{ url_for('home') }}" class="btn btn-secondary">Cancel</a>
-    </form>
-</div>
-{% endblock %}
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 10% 0%, rgba(145,101,245,.12), transparent 30%),
+                var(--bg);
+
+            color: var(--white);
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .navbar {
+            height: 75px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+        }
+
+        .brand {
+            font-family: 'Outfit', sans-serif;
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: -.7px;
+        }
+
+        .brand span {
+            color: var(--purple);
+        }
+
+        .back-link {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            color: var(--teal);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .heading {
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .heading p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 19px;
+            padding: 25px;
+        }
+
+        .section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 19px;
+            margin-bottom: 22px;
+        }
+
+        /* Product */
+
+        .product-image {
+            width: 100%;
+            height: 270px;
+            background: var(--card-light);
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 23px;
+            margin-bottom: 9px;
+        }
+
+        .description {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            white-space: pre-line;
+        }
+
+        .price {
+            color: var(--teal);
+            font-family: 'Outfit', sans-serif;
+            font-size: 27px;
+            font-weight: 700;
+        }
+
+        .old-price {
+            color: var(--muted);
+            text-decoration: line-through;
+            font-size: 14px;
+            margin-left: 8px;
+        }
+
+        .discount-tag {
+            display: inline-block;
+            background: rgba(53,214,189,.12);
+            color: var(--teal);
+            padding: 6px 11px;
+            border-radius: 7px;
+            font-size: 12px;
+            margin-bottom: 13px;
+        }
+
+        /* Form */
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            background: var(--card-light);
+            color: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 13px 14px;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: .2s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--purple);
+            box-shadow: 0 0 0 3px rgba(145,101,245,.12);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 85px;
+        }
+
+        select option {
+            background: var(--card);
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quantity-control input {
+            max-width: 110px;
+            text-align: center;
+        }
+
+        .total-box {
+            background: rgba(53,214,189,.07);
+            border: 1px solid rgba(53,214,189,.17);
+            padding: 18px;
+            border-radius: 12px;
+            margin: 22px 0;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .total-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .total-row strong {
+            color: var(--white);
+        }
+
+        .grand-total {
+            border-top: 1px solid var(--border);
+            padding-top: 14px;
+            margin-top: 14px;
+        }
+
+        .grand-total strong {
+            color: var(--teal);
+            font-family: 'Outfit', sans-serif;
+            font-size: 23px;
+        }
+
+        .buy-btn {
+            width: 100%;
+            background: linear-gradient(110deg, #7950e8, #9568fa);
+            border: none;
+            border-radius: 11px;
+            color: white;
+            padding: 16px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .buy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 9px 25px rgba(145,101,245,.25);
+        }
+
+        .error {
+            background: rgba(255,85,85,.1);
+            border: 1px solid rgba(255,85,85,.2);
+            color: #ff9999;
+            padding: 12px;
+            border-radius: 9px;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        /* Confirmation */
+
+        .confirmation {
+            max-width: 650px;
+            margin: 60px auto;
+            text-align: center;
+        }
+
+        .success-icon {
+            width: 75px;
+            height: 75px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 20px;
+            background: rgba(53,214,189,.12);
+            color: var(--teal);
+            border-radius: 50%;
+            font-size: 35px;
+        }
+
+        .confirmation h1 {
+            font-family: 'Outfit', sans-serif;
+            margin-bottom: 12px;
+        }
+
+        .confirmation p {
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .order-details {
+            background: var(--card-light);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 25px 0;
+            text-align: left;
+        }
+
+        .home-btn {
+            display: inline-block;
+            background: var(--purple);
+            padding: 13px 25px;
+            border-radius: 9px;
+            font-weight: 600;
+        }
+
+        @media(max-width: 800px) {
+
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                padding: 0 20px;
+            }
+
+            .container {
+                margin-top: 30px;
+            }
+
+            .heading h1 {
+                font-size: 27px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <a href="{{ url_for('home') }}" class="brand">
+            Laikipia <span>Shikisha</span>
+        </a>
+
+        <a href="{{ url_for('home') }}" class="back-link">
+            ← Back to marketplace
+        </a>
+
+    </nav>
+
+
+    {% if order %}
+
+    <!-- ORDER CONFIRMATION -->
+
+    <main class="container">
+
+        <section class="card confirmation">
+
+            <div class="success-icon">✓</div>
+
+            <h1>Order Placed Successfully!</h1>
+
+            <p>
+                Thank you, {{ order.buyer_name }}.
+                Your order has been received.
+            </p>
+
+            <div class="order-details">
+
+                <div class="total-row">
+                    <span>Order number</span>
+                    <strong>#{{ order.id }}</strong>
+                </div>
+
+                <div class="total-row">
+                    <span>Product</span>
+                    <strong>{{ product.name }}</strong>
+                </div>
+
+                <div class="total-row">
+                    <span>Quantity</span>
+                    <strong>{{ order.quantity }}</strong>
+                </div>
+
+                <div class="total-row">
+                    <span>Payment method</span>
+                    <strong>
+                        {{ 'M-Pesa' if order.payment_method == 'mpesa' else 'Cash on Pickup' }}
+                    </strong>
+                </div>
+
+                <div class="total-row">
+                    <span>Order status</span>
+                    <strong>{{ order.status }}</strong>
+                </div>
+
+                <div class="total-row grand-total">
+                    <span>Total</span>
+                    <strong>KSh {{ "%.2f"|format(order.total_price) }}</strong>
+                </div>
+
+            </div>
+
+            <p>
+                Your order is currently pending.
+                Please wait for the seller to contact you to confirm the transaction.
+            </p>
+
+            {% if order.payment_method == 'mpesa' %}
+            <p>
+                Do not send money until the seller confirms the payment instructions.
+            </p>
+            {% endif %}
+
+            <a href="{{ url_for('home') }}" class="home-btn">
+                Continue Shopping
+            </a>
+
+        </section>
+
+    </main>
+
+
+    {% else %}
+
+    <!-- CHECKOUT PAGE -->
+
+    <main class="container">
+
+        <div class="heading">
+
+            <h1>Complete Your Purchase</h1>
+
+            <p>
+                You're one step away from getting your product.
+            </p>
+
+        </div>
+
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% for category, message in messages %}
+
+                <div class="error">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endwith %}
+
+
+        <div class="checkout-layout">
+
+
+            <!-- PRODUCT DETAILS -->
+
+            <section class="card">
+
+                <h2 class="section-title">Your Product</h2>
+
+                <div class="product-image">
+
+                    <img
+                        src="{{ url_for('static', filename=product.image) }}"
+                        alt="{{ product.name }}"
+                    >
+
+                </div>
+
+                {% if product.discount and product.discount > 0 %}
+
+                    <span class="discount-tag">
+                        {{ product.discount }}% OFF
+                    </span>
+
+                {% endif %}
+
+                <h2 class="product-name">
+                    {{ product.name }}
+                </h2>
+
+                <p class="description">
+                    {{ product.description }}
+                </p>
+
+                <div>
+
+                    <span class="price">
+                        KSh {{ "%.2f"|format(unit_price) }}
+                    </span>
+
+                    {% if product.discount and product.discount > 0 %}
+
+                        <span class="old-price">
+                            KSh {{ "%.2f"|format(product.price) }}
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+            </section>
+
+
+            <!-- CHECKOUT FORM -->
+
+            <section class="card">
+
+                <h2 class="section-title">Buyer Information</h2>
+
+                <form method="POST" action="{{ url_for('buy', product_id=product.id) }}">
+
+                    <div class="form-group">
+
+                        <label for="buyer_name">Full Name</label>
+
+                        <input
+                            type="text"
+                            id="buyer_name"
+                            name="buyer_name"
+                            value="{{ user.username }}"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="phone">Phone Number</label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="e.g. 07XXXXXXXX"
+                            maxlength="15"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="delivery_info">
+                            Delivery / Pickup Details
+                        </label>
+
+                        <textarea
+                            id="delivery_info"
+                            name="delivery_info"
+                            placeholder="Enter your hostel, room number or preferred pickup location..."
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="quantity">Quantity</label>
+
+                        <div class="quantity-control">
+
+                            <input
+                                type="number"
+                                id="quantity"
+                                name="quantity"
+                                value="1"
+                                min="1"
+                                max="20"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="payment_method">Payment Method</label>
+
+                        <select
+                            id="payment_method"
+                            name="payment_method"
+                            required
+                        >
+
+                            <option value="mpesa">
+                                M-Pesa
+                            </option>
+
+                            <option value="cash">
+                                Cash on Pickup
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="color">Preferred Colour (Optional)</label>
+
+                        <input
+                            type="text"
+                            id="color"
+                            name="color"
+                            placeholder="Enter preferred colour"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="size">Preferred Size (Optional)</label>
+
+                        <input
+                            type="text"
+                            id="size"
+                            name="size"
+                            placeholder="Enter preferred size"
+                        >
+
+                    </div>
+
+
+                    <!-- PRICE CALCULATION -->
+
+                    <div class="total-box">
+
+                        <div class="total-row">
+
+                            <span>Unit price</span>
+
+                            <strong>
+                                KSh {{ "%.2f"|format(unit_price) }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="total-row">
+
+                            <span>Quantity</span>
+
+                            <strong id="quantityDisplay">1</strong>
+
+                        </div>
+
+
+                        <div class="total-row grand-total">
+
+                            <span>Total Amount</span>
+
+                            <strong id="totalPrice">
+                                KSh {{ "%.2f"|format(unit_price) }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <button type="submit" class="buy-btn">
+
+                        Confirm & Place Order →
+
+                    </button>
+
+                </form>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    {% endif %}
+
+
+    <script>
+
+        const quantityInput = document.getElementById("quantity");
+
+        const quantityDisplay = document.getElementById("quantityDisplay");
+
+        const totalPrice = document.getElementById("totalPrice");
+
+        const unitPrice = {{ unit_price|tojson }};
+
+
+        if (quantityInput) {
+
+            function calculateTotal() {
+
+                let quantity = parseInt(quantityInput.value) || 1;
+
+                quantity = Math.min(20, Math.max(1, quantity));
+
+                quantityDisplay.textContent = quantity;
+
+                totalPrice.textContent =
+                    "KSh " + (unitPrice * quantity).toFixed(2);
+
+            }
+
+            quantityInput.addEventListener(
+                "input",
+                calculateTotal
+            );
+
+            calculateTotal();
+
+        }
+
+    </script>
+
+</body>
+
+</html>

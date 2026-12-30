@@ -1,94 +1,453 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Wishlist - Laikipia Shikisha</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-  <style>
-    body {
-      margin: 0;
-      font-family: 'Poppins', sans-serif;
-      background: #f5f5f5;
-      color: #333;
-    }
-    header {
-      background: linear-gradient(90deg, #00f0ff, #00ff88);
-      padding: 1rem;
-      text-align: center;
-      font-weight: 600;
-      color: #000;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
-    }
-    .wishlist-container {
-      margin: 1rem;
-    }
-    .wishlist-item {
-      background: #fff;
-      padding: 1rem;
-      margin-bottom: 1rem;
-      border-radius: 10px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .wishlist-item h4 {
-      margin: 0;
-    }
-    .wishlist-item button {
-      padding: 0.5rem 1rem;
-      border: none;
-      border-radius: 20px;
-      background: #00f0ff;
-      color: #000;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 0 10px #00f0ff;
-      transition: transform 0.2s ease;
-    }
-    .wishlist-item button:hover {
-      transform: scale(1.05);
-    }
-    nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #000;
-      display: flex;
-      justify-content: space-around;
-      padding: 0.8rem 0;
-      color: #fff;
-    }
-    nav a {
-      color: #00f0ff;
-      text-decoration: none;
-      font-weight: 600;
-    }
-  </style>
-</head>
-<body>
-  <header>
-    Your Wishlist
-  </header>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist - Laikipia Shikisha</title>
 
- <div class="wishlist-container">
-  {% for item in items %}
-    <div class="wishlist-item">
-      <h4>{{ item[0] }}</h4>
-      <button>Add to Cart</button>
-    </div>
-  {% endfor %}
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --orange: #ff7518;
+            --purple: #a020f0;
+            --green: #c6ff42;
+            --pink: #ff3cac;
+            --dark: #10091c;
+            --card: #211431;
+            --muted: #b9a9ca;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding-bottom: 100px;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at top left, rgba(160,32,240,.13), transparent 35%),
+                radial-gradient(circle at bottom right, rgba(255,117,24,.10), transparent 35%),
+                var(--dark);
+        }
+
+        header {
+            text-align: center;
+            padding: 23px 15px;
+            background: rgba(33,20,49,.95);
+            border-bottom: 2px solid var(--orange);
+            box-shadow: 0 5px 25px rgba(255,117,24,.12);
+        }
+
+        header h1 {
+            margin: 0;
+            font-family: 'Creepster', cursive;
+            font-size: 36px;
+            letter-spacing: 2px;
+            color: var(--orange);
+            text-shadow: 0 0 12px rgba(255,117,24,.4);
+        }
+
+        header p {
+            margin: 5px 0 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .flash-container {
+            position: fixed;
+            top: 85px;
+            right: 20px;
+            width: min(350px, calc(100% - 40px));
+            z-index: 9999;
+        }
+
+        .flash-message {
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 8px 25px rgba(0,0,0,.4);
+            animation: appear .4s ease;
+        }
+
+        .flash-message.success {
+            background: #173c2b;
+            color: #a6ffbd;
+            border-left: 4px solid #39d879;
+        }
+
+        .flash-message.error {
+            background: #451d27;
+            color: #ffb4bd;
+            border-left: 4px solid #ff5368;
+        }
+
+        .flash-message.fade-out {
+            animation: disappear .6s ease forwards;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateX(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes disappear {
+            to {
+                opacity: 0;
+                transform: translateX(25px);
+            }
+        }
+
+        .wishlist-container {
+            width: min(950px, calc(100% - 30px));
+            margin: 30px auto;
+        }
+
+        .wishlist-heading {
+            margin-bottom: 20px;
+        }
+
+        .wishlist-heading h2 {
+            color: var(--green);
+            font-size: 22px;
+            margin: 0 0 5px;
+        }
+
+        .wishlist-heading p {
+            color: var(--muted);
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .wishlist-count {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 6px 13px;
+            border-radius: 20px;
+            background: rgba(160,32,240,.17);
+            border: 1px solid rgba(160,32,240,.4);
+            color: var(--green);
+            font-size: 11px;
+        }
+
+        .wishlist-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .wishlist-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 17px;
+            background: var(--card);
+            border: 1px solid rgba(160,32,240,.25);
+            border-radius: 13px;
+            transition: .25s ease;
+        }
+
+        .wishlist-item:hover {
+            transform: translateY(-3px);
+            border-color: var(--orange);
+            box-shadow: 0 5px 20px rgba(255,117,24,.12);
+        }
+
+        .product-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .heart-icon {
+            width: 43px;
+            height: 43px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 11px;
+            background: rgba(255,60,172,.12);
+            font-size: 21px;
+        }
+
+        .product-info h3 {
+            font-size: 13px;
+            margin: 0;
+            overflow-wrap: anywhere;
+            color: white;
+        }
+
+        .product-info small {
+            display: block;
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .remove-form {
+            margin: 0;
+            flex-shrink: 0;
+        }
+
+        .remove-btn {
+            padding: 8px 12px;
+            border: 1px solid rgba(255,60,172,.4);
+            border-radius: 8px;
+            background: rgba(255,60,172,.1);
+            color: #ff8ac7;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .remove-btn:hover {
+            background: var(--pink);
+            color: white;
+        }
+
+        .empty-wishlist {
+            text-align: center;
+            background: var(--card);
+            border: 1px dashed rgba(160,32,240,.5);
+            padding: 55px 20px;
+            border-radius: 17px;
+        }
+
+        .empty-wishlist .empty-icon {
+            font-size: 55px;
+            margin-bottom: 12px;
+        }
+
+        .empty-wishlist h2 {
+            color: var(--green);
+            font-size: 20px;
+            margin: 0 0 8px;
+        }
+
+        .empty-wishlist p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        .browse-btn {
+            display: inline-block;
+            padding: 11px 25px;
+            border-radius: 25px;
+            background: linear-gradient(90deg, var(--orange), var(--pink));
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .browse-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 18px rgba(255,60,172,.3);
+        }
+
+        nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 5px;
+            background: rgba(16,9,28,.97);
+            border-top: 1px solid rgba(255,117,24,.35);
+            backdrop-filter: blur(12px);
+        }
+
+        nav a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 10px;
+            transition: .2s;
+        }
+
+        nav a span {
+            font-size: 19px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--green);
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 30px;
+            }
+
+            .wishlist-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .wishlist-item {
+                padding: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>MY WISHLIST ❤️</h1>
+    <p>Your favourite finds, saved in one place</p>
+</header>
+
+<!-- FLASH NOTIFICATIONS -->
+
+<div class="flash-container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash-message {{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
 </div>
 
+<main class="wishlist-container">
 
-  <nav>
-    <a href="/home">Home</a>
-    <a href="/categories">Categories</a>
-    <a href="/cart">Cart</a>
-    <a href="/wishlist">Wishlist</a>
-    <a href="/account">Account</a>
-  </nav>
+    <section class="wishlist-heading">
+        <h2>Saved Products</h2>
+        <p>Keep track of the products you love.</p>
+
+        <span class="wishlist-count">
+            {{ items|length }} SAVED ITEM{% if items|length != 1 %}S{% endif %}
+        </span>
+    </section>
+
+    {% if items %}
+
+        <div class="wishlist-grid">
+
+            {% for item in items %}
+
+                <div class="wishlist-item">
+
+                    <div class="product-info">
+
+                        <div class="heart-icon">❤️</div>
+
+                        <div>
+                            <h3>{{ item.item_name }}</h3>
+                            <small>Saved to your wishlist</small>
+                        </div>
+
+                    </div>
+
+                    <form
+                        class="remove-form"
+                        method="POST"
+                        action="{{ url_for('remove_from_wishlist', wishlist_id=item.id) }}"
+                        onsubmit="return confirm('Remove this item from your wishlist?');"
+                    >
+                        <button type="submit" class="remove-btn">
+                            Remove
+                        </button>
+                    </form>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <section class="empty-wishlist">
+
+            <div class="empty-icon">💜</div>
+
+            <h2>Your wishlist is empty</h2>
+
+            <p>
+                You haven't saved any products yet.
+                Explore the marketplace and save your favourites!
+            </p>
+
+            <a href="{{ url_for('home') }}" class="browse-btn">
+                EXPLORE PRODUCTS
+            </a>
+
+        </section>
+
+    {% endif %}
+
+</main>
+
+<nav>
+    <a href="{{ url_for('home') }}">
+        <span>🏠</span>
+        Home
+    </a>
+
+    <a href="{{ url_for('categories') }}">
+        <span>🛍️</span>
+        Categories
+    </a>
+
+    <a href="{{ url_for('cart') }}">
+        <span>🛒</span>
+        Cart
+    </a>
+
+    <a href="{{ url_for('wishlist') }}" class="active">
+        <span>❤️</span>
+        Wishlist
+    </a>
+
+    <a href="{{ url_for('account') }}">
+        <span>👤</span>
+        Account
+    </a>
+</nav>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    document.querySelectorAll(".flash-message").forEach(function(message) {
+
+        setTimeout(function() {
+
+            message.classList.add("fade-out");
+
+            setTimeout(function() {
+                message.remove();
+            }, 600);
+
+        }, 3000);
+
+    });
+
+});
+</script>
+
 </body>
 </html>

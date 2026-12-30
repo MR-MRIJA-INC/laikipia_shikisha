@@ -1,83 +1,578 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Categories - Laikipia Shikisha</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-  <style>
-    body {
-      margin: 0;
-      font-family: 'Poppins', sans-serif;
-      background: #f5f5f5;
-      color: #333;
-    }
-    header {
-      background: linear-gradient(90deg, #00f0ff, #00ff88);
-      padding: 1rem;
-      text-align: center;
-      font-weight: 600;
-      color: #000;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Categories | Laikipia Shikisha</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Fredoka:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --orange: #ff7518;
+    --purple: #a020f0;
+    --green: #c6ff42;
+    --pink: #ff3cac;
+    --dark: #10091c;
+    --card: #211431;
+    --muted: #b9a9ca;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--dark);
+    color: white;
+    min-height: 100vh;
+    padding-bottom: 100px;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 10% 10%, #8b1bd622, transparent 35%),
+        radial-gradient(circle at 90% 80%, #ff751822, transparent 35%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* HEADER */
+
+.top-nav {
+    height: 75px;
+    padding: 0 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(16,9,28,.95);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #ff751844;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.brand {
+    font-family: 'Creepster', cursive;
+    font-size: 2rem;
+    color: var(--orange);
+    letter-spacing: 2px;
+    text-decoration: none;
+    text-shadow: 0 0 15px #ff7518;
+}
+
+.top-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.top-links a {
+    color: #e8dcef;
+    text-decoration: none;
+    font-size: .85rem;
+    transition: .3s;
+}
+
+.top-links a:hover,
+.top-links a.active {
+    color: var(--green);
+}
+
+.top-links .sell-link {
+    background: linear-gradient(120deg, var(--orange), var(--pink));
+    padding: 10px 20px;
+    border-radius: 25px;
+    color: white;
+    font-weight: 700;
+}
+
+/* MAIN */
+
+.container {
+    max-width: 1300px;
+    margin: auto;
+    padding: 35px 5%;
+}
+
+/* INTRO */
+
+.intro {
+    margin: 15px 0 30px;
+}
+
+.intro h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 2.2rem;
+}
+
+.intro h1 span {
+    color: var(--orange);
+}
+
+.intro p {
+    color: var(--muted);
+    font-size: .9rem;
+    margin-top: 8px;
+}
+
+/* SEARCH */
+
+.search-box {
+    position: relative;
+    margin-bottom: 35px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 17px 50px;
+    border-radius: 15px;
+    border: 1px solid #a020f055;
+    background: var(--card);
+    color: white;
+    font-family: inherit;
+    outline: none;
+    font-size: .9rem;
+    transition: .3s;
+}
+
+.search-box input:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 20px #ff751833;
+}
+
+.search-box span {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.2rem;
+}
+
+/* FEATURED BANNER */
+
+.featured {
+    padding: 30px;
+    border-radius: 22px;
+    background:
+        radial-gradient(circle at right, #ff751844, transparent 40%),
+        linear-gradient(120deg, #32104e, #1b102c);
+    border: 1px solid #ff751866;
+    margin-bottom: 45px;
+}
+
+.featured h2 {
+    font-family: 'Fredoka', sans-serif;
+    color: var(--green);
+    font-size: 1.6rem;
+}
+
+.featured p {
+    color: #cdbfda;
+    font-size: .85rem;
+    margin-top: 8px;
+}
+
+/* SECTION TITLE */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.7rem;
+}
+
+.section-heading h2 span {
+    color: var(--orange);
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: .8rem;
+}
+
+/* CATEGORY GRID */
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 20px;
+}
+
+.category-card {
+    position: relative;
+    overflow: hidden;
+    padding: 25px 18px;
+    min-height: 180px;
+    background: linear-gradient(145deg, #29163d, #170e25);
+    border: 1px solid #a020f044;
+    border-radius: 18px;
+    text-decoration: none;
+    color: white;
+    transition: .3s ease;
+}
+
+.category-card::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    right: -35px;
+    bottom: -40px;
+    background: var(--orange);
+    opacity: .06;
+    filter: blur(15px);
+    border-radius: 50%;
+}
+
+.category-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--orange);
+    box-shadow: 0 10px 30px #ff751833;
+}
+
+.category-icon {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: #a020f022;
+    font-size: 1.8rem;
+    margin-bottom: 17px;
+}
+
+.category-card h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.15rem;
+    margin-bottom: 7px;
+}
+
+.category-card p {
+    color: var(--muted);
+    font-size: .75rem;
+    line-height: 1.6;
+}
+
+.category-card .arrow {
+    position: absolute;
+    right: 18px;
+    top: 25px;
+    color: var(--orange);
+    font-size: 1.1rem;
+}
+
+/* EMPTY SEARCH */
+
+.no-results {
+    display: none;
+    text-align: center;
+    padding: 45px 15px;
+    background: var(--card);
+    border-radius: 18px;
+    color: var(--muted);
+    margin-top: 15px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    color: #887a97;
+    font-size: .8rem;
+    border-top: 1px solid #ffffff12;
+}
+
+/* BOTTOM NAV */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 12px 5px;
+    background: rgba(20,10,32,.96);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid #ff751855;
+    z-index: 200;
+}
+
+.bottom-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    color: #a99bb8;
+    font-size: .65rem;
+    transition: .3s;
+}
+
+.bottom-nav a span {
+    font-size: 1.3rem;
+}
+
+.bottom-nav a:hover,
+.bottom-nav a.active {
+    color: var(--orange);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1000px) {
     .categories-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 1rem;
-      margin: 1rem;
+        grid-template-columns: repeat(3,1fr);
     }
+}
+
+@media(max-width: 700px) {
+    .categories-grid {
+        grid-template-columns: repeat(2,1fr);
+        gap: 12px;
+    }
+
+    .top-nav {
+        height: 65px;
+        padding: 0 18px;
+    }
+
+    .top-links {
+        gap: 12px;
+    }
+
+    .top-links a:not(.sell-link) {
+        display: none;
+    }
+
+    .brand {
+        font-size: 1.65rem;
+    }
+
+    .container {
+        padding: 22px 15px;
+    }
+
+    .intro h1 {
+        font-size: 1.7rem;
+    }
+
+    .featured {
+        padding: 23px 18px;
+    }
+}
+
+@media(max-width: 360px) {
     .category-card {
-      background: #fff;
-      border-radius: 10px;
-      padding: 1rem;
-      text-align: center;
-      box-shadow: 0 0 10px rgba(0,0,0,0.1);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+        padding: 18px 12px;
     }
-    .category-card:hover {
-      transform: scale(1.05);
-      box-shadow: 0 0 15px #00f0ff;
+
+    .category-card h3 {
+        font-size: 1rem;
     }
-    nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #000;
-      display: flex;
-      justify-content: space-around;
-      padding: 0.8rem 0;
-      color: #fff;
-    }
-    nav a {
-      color: #00f0ff;
-      text-decoration: none;
-      font-weight: 600;
-    }
-  </style>
+}
+</style>
 </head>
+
 <body>
-  <header>
-    Browse Categories
-  </header>
 
-  <div class="categories-grid">
-    <div class="category-card">Electronics</div>
-    <div class="category-card">Phones</div>
-    <div class="category-card">Kitchen</div>
-    <div class="category-card">Fashion</div>
-    <div class="category-card">Music</div>
-    <div class="category-card">Books</div>
-    <div class="category-card">Deals</div>
-    <div class="category-card">More...</div>
-  </div>
+<header class="top-nav">
 
-  <nav>
-    <a href="/home">Home</a>
-    <a href="/categories">Categories</a>
-    <a href="/cart">Cart</a>
-    <a href="/wishlist">Wishlist</a>
-    <a href="/account">Account</a>
-  </nav>
+    <a href="/home" class="brand">🎃 SHIKISHA</a>
+
+    <div class="top-links">
+        <a href="/home">Home</a>
+        <a href="/categories" class="active">Explore</a>
+        <a href="/cart">Cart</a>
+        <a href="/account">Account</a>
+        <a href="/sell" class="sell-link">+ Sell Product</a>
+    </div>
+
+</header>
+
+<main class="container">
+
+    <section class="intro">
+        <h1>Explore <span>Categories</span> 🛍️</h1>
+        <p>Everything you need, all in one campus marketplace.</p>
+    </section>
+
+    <div class="search-box">
+        <span>🔎</span>
+        <input
+            type="text"
+            id="categorySearch"
+            placeholder="Find a category..."
+            autocomplete="off"
+        >
+    </div>
+
+    <section class="featured">
+        <h2>🎃 Welcome to the shopping spot!</h2>
+        <p>
+            From electronics and fashion to books and everyday essentials,
+            discover amazing finds from your campus community.
+        </p>
+    </section>
+
+    <section>
+
+        <div class="section-heading">
+            <h2>🔥 Browse <span>Departments</span></h2>
+            <p>EXPLORE THE MARKETPLACE</p>
+        </div>
+
+        <div class="categories-grid" id="categoriesGrid">
+
+            <a href="/home?category=Electronics" class="category-card">
+                <div class="category-icon">💻</div>
+                <span class="arrow">↗</span>
+                <h3>Electronics</h3>
+                <p>Laptops, accessories and gadgets.</p>
+            </a>
+
+            <a href="/home?category=Phones" class="category-card">
+                <div class="category-icon">📱</div>
+                <span class="arrow">↗</span>
+                <h3>Phones</h3>
+                <p>Smartphones and mobile accessories.</p>
+            </a>
+
+            <a href="/home?category=Kitchen" class="category-card">
+                <div class="category-icon">🍳</div>
+                <span class="arrow">↗</span>
+                <h3>Kitchen</h3>
+                <p>Cooking tools and kitchen essentials.</p>
+            </a>
+
+            <a href="/home?category=Fashion" class="category-card">
+                <div class="category-icon">👕</div>
+                <span class="arrow">↗</span>
+                <h3>Fashion</h3>
+                <p>Clothing, shoes and accessories.</p>
+            </a>
+
+            <a href="/home?category=Music" class="category-card">
+                <div class="category-icon">🎧</div>
+                <span class="arrow">↗</span>
+                <h3>Music</h3>
+                <p>Headphones and music equipment.</p>
+            </a>
+
+            <a href="/home?category=Books" class="category-card">
+                <div class="category-icon">📚</div>
+                <span class="arrow">↗</span>
+                <h3>Books</h3>
+                <p>Textbooks, novels and study materials.</p>
+            </a>
+
+            <a href="/home?category=Deals" class="category-card">
+                <div class="category-icon">🔥</div>
+                <span class="arrow">↗</span>
+                <h3>Deals</h3>
+                <p>Special offers and discounted finds.</p>
+            </a>
+
+            <a href="/home" class="category-card">
+                <div class="category-icon">🛍️</div>
+                <span class="arrow">↗</span>
+                <h3>More Products</h3>
+                <p>Discover everything else in the marketplace.</p>
+            </a>
+
+        </div>
+
+        <div class="no-results" id="noResults">
+            <div style="font-size:2.5rem;">👻</div>
+            <h3>No categories found</h3>
+            <p>Try searching for another category.</p>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <div class="brand">🎃 LAIKIPIA SHIKISHA</div>
+    <p>The School Shopping Spot!</p>
+    <p style="margin-top:12px;">
+        © 2026 Laikipia Shikisha. Made with ❤️ for the campus community.
+    </p>
+</footer>
+
+<nav class="bottom-nav">
+
+    <a href="/home">
+        <span>🏠</span>
+        Home
+    </a>
+
+    <a href="/categories" class="active">
+        <span>🛍️</span>
+        Categories
+    </a>
+
+    <a href="/cart">
+        <span>🛒</span>
+        Cart
+    </a>
+
+    <a href="/wishlist">
+        <span>❤️</span>
+        Wishlist
+    </a>
+
+    <a href="/account">
+        <span>👤</span>
+        Account
+    </a>
+
+</nav>
+
+<script>
+const searchInput = document.getElementById('categorySearch');
+const categoryCards = document.querySelectorAll('.category-card');
+const noResults = document.getElementById('noResults');
+
+searchInput.addEventListener('input', function () {
+
+    const query = this.value.toLowerCase().trim();
+    let visible = 0;
+
+    categoryCards.forEach(card => {
+
+        const text = card.textContent.toLowerCase();
+        const matches = text.includes(query);
+
+        card.style.display = matches ? '' : 'none';
+
+        if (matches) visible++;
+
+    });
+
+    noResults.style.display = visible === 0 ? 'block' : 'none';
+
+});
+</script>
+
 </body>
 </html>

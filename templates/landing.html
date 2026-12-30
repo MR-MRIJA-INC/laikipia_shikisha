@@ -1,172 +1,630 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Laikipia Shikisha</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-  <style>
-    body {
-      margin: 0;
-      font-family: 'Poppins', sans-serif;
-      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
-      color: #fff;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-    }
-    header {
-  text-align: center;
-  padding: 0;
-  position: relative;
-  height: 100vh; /* Full screen height */
-  width: 100%;   /* Full width */
-  overflow: hidden;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Laikipia Shikisha | School Marketplace</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Poppins:wght@300;400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --orange: #ff7518;
+    --purple: #a020f0;
+    --green: #baff39;
+    --pink: #ff3cac;
+    --dark: #10091c;
+    --white: #ffffff;
 }
 
-.hero-bg {
-  position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  background: url("{{ url_for('static', filename='hero-bg3.jpg') }}") 
-              no-repeat center center;
-  background-size: cover; /* Ensures full fit */
-  filter: blur(6px) brightness(0.7);
-  z-index: 0;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--dark);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 15% 20%, #6515a655, transparent 35%),
+        radial-gradient(circle at 85% 70%, #ff751833, transparent 35%),
+        radial-gradient(circle at 50% 100%, #a020f033, transparent 40%);
+    z-index: -2;
+}
+
+/* NAVIGATION */
+
+nav {
+    width: 100%;
+    padding: 20px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(15, 8, 25, .85);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #ff751855;
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    font-family: 'Creepster', cursive;
+    font-size: 2rem;
+    color: var(--orange);
+    letter-spacing: 2px;
+    text-shadow: 0 0 15px #ff7518;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: .9rem;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--green);
+}
+
+.nav-register {
+    padding: 10px 22px;
+    border-radius: 30px;
+    background: var(--orange);
+    color: #16091e !important;
+    font-weight: 700;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 82vh;
+    padding: 75px 8% 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
 }
 
 .hero-content {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  height: 100%;
-  color: #fff;
-  text-shadow: 0 0 10px #00f0ff;
-  padding: 0 1rem; /* Prevents text cutoff on small screens */
+    max-width: 650px;
+    z-index: 2;
 }
 
-@media (max-width: 768px) {
-  .hero-content h1 {
-    font-size: 1.8rem;
-    text-align: center;
-  }
-  .hero-content p {
+.eyebrow {
+    display: inline-block;
+    background: #ff75181c;
+    border: 1px solid var(--orange);
+    color: var(--green);
+    padding: 9px 18px;
+    border-radius: 30px;
+    font-size: .8rem;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Creepster', cursive;
+    font-size: clamp(4rem, 8vw, 7.5rem);
+    line-height: 1;
+    letter-spacing: 3px;
+    color: var(--orange);
+    text-shadow:
+        0 0 10px #ff7518,
+        0 0 30px #ff751899,
+        4px 5px 0 #551078;
+    transform: rotate(-3deg);
+    margin-bottom: 20px;
+}
+
+.hero h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    color: var(--green);
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #d4c8e4;
     font-size: 1rem;
+    line-height: 1.9;
+    max-width: 530px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 18px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 15px 32px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: .3s;
+    display: inline-block;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #ff7518, #ff3cac);
+    color: white;
+    box-shadow: 0 0 25px #ff751866;
+}
+
+.btn-secondary {
+    border: 2px solid var(--green);
+    color: var(--green);
+    background: transparent;
+}
+
+.btn:hover {
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: 0 0 30px #ff7518aa;
+}
+
+/* HERO ART */
+
+.hero-art {
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, #ff751855, #a020f033, transparent 70%);
+    border: 2px dashed #ff751877;
+    box-shadow: 0 0 60px #a020f044;
+    animation: float 4s ease-in-out infinite;
+    position: relative;
+    margin-right: 40px;
+}
+
+.pumpkin {
+    font-size: 12rem;
+    filter: drop-shadow(0 0 25px #ff7518);
+}
+
+.bat {
+    position: absolute;
+    font-size: 2.5rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+.bat-one {
+    top: 10px;
+    right: -15px;
+}
+
+.bat-two {
+    bottom: 20px;
+    left: -20px;
+    animation-delay: 1s;
+}
+
+.ghost {
+    position: absolute;
+    top: 25%;
+    left: -50px;
+    font-size: 3rem;
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-18px);
+    }
+}
+
+/* FEATURES */
+
+.features {
+    padding: 75px 8%;
+    background: #190e28;
+    border-top: 1px solid #ff751833;
+    border-bottom: 1px solid #ff751833;
+}
+
+.section-heading {
     text-align: center;
-  }
-  .cta-buttons {
-  display: flex;
-  gap: 1rem;
-  margin-top: 2rem;
+    margin-bottom: 45px;
 }
 
-.cta-buttons {
-  display: flex;
-  gap: 1rem;
-  justify-content: center;
-  margin-top: 2rem;
+.section-heading h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 2.5rem;
+    color: var(--green);
+    margin-bottom: 10px;
 }
 
-.cta-buttons a {
-  text-decoration: none;
-  padding: 0.8rem 2rem;
-  border-radius: 12px;
-  font-weight: 600;
-  color: #fff;
-  background: rgba(255, 255, 255, 0.05); /* transparent glassy background */
-  border: 2px solid #00f0ff; /* neon border */
-  box-shadow: 0 0 15px #00f0ff, inset 0 0 10px rgba(0, 240, 255, 0.5);
-  transition: all 0.3s ease;
-  display: inline-block; /* ensures box shape */
+.section-heading p {
+    color: #bbaecb;
 }
 
-.cta-buttons a:hover {
-  background: rgba(255, 255, 255, 0.15); /* slightly brighter glass */
-  border-color: #ff00ff; /* border shifts to pink glow */
-  box-shadow: 0 0 25px #ff00ff, inset 0 0 15px rgba(255, 0, 255, 0.5);
-  transform: scale(1.05);
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
 }
 
-.cta-buttons a:active {
-  transform: scale(0.95);
-  box-shadow: 0 0 10px #00f0ff, inset 0 0 5px rgba(0, 240, 255, 0.3);
+.feature-card {
+    padding: 35px 25px;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #28143d, #170e25);
+    border: 1px solid #a020f055;
+    text-align: center;
+    transition: .3s;
 }
 
+.feature-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--orange);
+    box-shadow: 0 0 25px #ff751833;
+}
 
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: 18px;
+}
 
+.feature-card h3 {
+    color: var(--orange);
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+}
 
-    footer {
-      margin-top: auto;
-      text-align: center;
-      padding: 1rem;
-      font-size: 0.9rem;
-      opacity: 0.7;
-    }
-    @media (max-width: 768px) {
-      .hero-content h1 {
-        font-size: 2rem;
-      }
-      .cta-buttons {
+.feature-card p {
+    color: #c9bdd7;
+    font-size: .9rem;
+    line-height: 1.8;
+}
+
+/* CALL TO ACTION */
+
+.join-section {
+    padding: 90px 8%;
+    text-align: center;
+}
+
+.join-box {
+    padding: 65px 25px;
+    border-radius: 30px;
+    background: linear-gradient(120deg, #542080, #a020f0, #ff7518);
+    box-shadow: 0 0 45px #a020f044;
+}
+
+.join-box h2 {
+    font-family: 'Creepster', cursive;
+    font-size: 3.5rem;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.join-box p {
+    margin-bottom: 28px;
+    color: #fff0ff;
+}
+
+.join-box a {
+    display: inline-block;
+    padding: 15px 35px;
+    border-radius: 40px;
+    background: var(--green);
+    color: #17101e;
+    font-weight: 800;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.join-box a:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px var(--green);
+}
+
+/* FOOTER */
+
+footer {
+    background: #0b0612;
+    padding: 35px 8%;
+    border-top: 1px solid #ff751844;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-logo {
+    font-family: 'Creepster', cursive;
+    color: var(--orange);
+    font-size: 1.8rem;
+}
+
+footer p {
+    color: #93859f;
+    font-size: .8rem;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media(max-width: 850px) {
+
+    .hero {
         flex-direction: column;
-      }
+        text-align: center;
+        padding-top: 70px;
     }
-  </style>
-</head>
-<body>
-  <header>
-  <div class="hero-bg"></div>
-  <div class="hero-content">
-    <h1>✨ Welcome to Laikipia Shikisha ✨</h1>
-    <p>Discover, connect, and trade with kindness 🌷</p>
-    <div class="cta-buttons">
-      <a href="/register">Register</a>
-      <a href="/login">Login</a>
-    </div>
-  </div>
-</header>
 
-<style>
-.cta-buttons {
-  display: flex;
-  gap: 2rem; /* space between boxes */
-  justify-content: center;
-  margin-top: 2rem;
+    .hero-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero-art {
+        margin: 70px 0 20px;
+        width: 270px;
+        height: 270px;
+    }
+
+    .pumpkin {
+        font-size: 9rem;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-links a:not(.nav-register) {
+        display: none;
+    }
+
+    .join-box h2 {
+        font-size: 2.5rem;
+    }
+
 }
 
-.cta-buttons a {
-  text-decoration: none;
-  padding: 1.5rem 3rem; /* bigger box feel */
-  border-radius: 12px;
-  font-weight: 600;
-  color: #fff;
-  background: #00f0ff; /* solid neon background */
-  border: 2px solid #00f0ff;
-  box-shadow: 0 0 15px #00f0ff;
-  transition: all 0.3s ease;
-  display: inline-block;
-  text-align: center;
+@media(max-width: 450px) {
+
+    .logo {
+        font-size: 1.5rem;
+    }
+
+    .hero h1 {
+        font-size: 3.7rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .hero-buttons a {
+        text-align: center;
+    }
+
+    .hero-art {
+        width: 230px;
+        height: 230px;
+    }
+
+    .pumpkin {
+        font-size: 7rem;
+    }
+
 }
 
-.cta-buttons a:hover {
-  background: #ff00ff; /* hover changes to pink solid */
-  border-color: #ff00ff;
-  box-shadow: 0 0 25px #ff00ff;
-  transform: scale(1.05);
-}
-
-.cta-buttons a:active {
-  transform: scale(0.95);
-  box-shadow: 0 0 10px #00f0ff;
-}
 </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <div class="logo">🎃 Shikisha</div>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#features">Explore</a>
+        <a href="#about">About</a>
+        <a href="/login">Login</a>
+        <a href="/register" class="nav-register">Join Us 👻</a>
+    </div>
+
+</nav>
 
 
+<!-- HERO -->
 
-  <footer>
-    © 2026 Laikipia Shikisha. All rights reserved.
-  </footer>
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            👻 WELCOME TO YOUR CAMPUS MARKETPLACE
+        </div>
+
+        <h1>
+            LAIKIPIA<br>
+            SHIKISHA
+        </h1>
+
+        <h2>The School Shopping Spot! 🛍️</h2>
+
+        <p>
+            Your campus, your marketplace, your community!
+            Discover amazing deals, connect with fellow students,
+            buy what you need and sell what you don't.
+            Everything you need, right here at Laikipia!
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="/register" class="btn btn-primary">
+                🚀 Get Started
+            </a>
+
+            <a href="/login" class="btn btn-secondary">
+                🔑 Login
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-art">
+
+        <span class="pumpkin">🎃</span>
+
+        <span class="bat bat-one">🦇</span>
+
+        <span class="bat bat-two">🦇</span>
+
+        <span class="ghost">👻</span>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+
+<section class="features" id="features">
+
+    <div class="section-heading">
+
+        <h2>✨ What's the Shikisha Experience?</h2>
+
+        <p>
+            Everything campus shopping should be!
+        </p>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+
+            <div class="feature-icon">🛍️</div>
+
+            <h3>Shop & Discover</h3>
+
+            <p>
+                Find products, essentials and amazing offers
+                from fellow students around campus.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">💸</div>
+
+            <h3>Sell & Earn</h3>
+
+            <p>
+                Turn your unused items into cash.
+                Advertise your products and reach other students.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">🤝</div>
+
+            <h3>Connect & Trade</h3>
+
+            <p>
+                Meet fellow students, discover opportunities
+                and make campus transactions easier.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT / CTA -->
+
+<section class="join-section" id="about">
+
+    <div class="join-box">
+
+        <h2>Ready to Shikisha? 🎃</h2>
+
+        <p>
+            Don't just be a student. Be part of the campus marketplace!
+        </p>
+
+        <a href="/register">
+            JOIN THE COMMUNITY 👻
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <div class="footer-logo">
+            🎃 LAIKIPIA SHIKISHA
+        </div>
+
+        <p>
+            © 2026 Laikipia Shikisha.
+            Made for the campus community. 👻
+        </p>
+
+    </div>
+
+</footer>
+
 </body>
 </html>

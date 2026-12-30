@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout | Laikipia Shikisha</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #10101b;
+            color: white;
+            font-family: Poppins, sans-serif;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 55px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 30px;
+        }
+
+        .subtitle {
+            color: #9999ad;
+            font-size: 13px;
+            margin-bottom: 30px;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 1fr 330px;
+            gap: 25px;
+        }
+
+        .panel {
+            background: #1a1a2a;
+            border: 1px solid #303044;
+            border-radius: 15px;
+            padding: 25px;
+        }
+
+        h2 {
+            font-size: 17px;
+            margin-top: 0;
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            color: #c4b5fd;
+            margin-bottom: 8px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 18px;
+            border: 1px solid #39394e;
+            background: #10101b;
+            border-radius: 8px;
+            color: white;
+            font-family: inherit;
+            outline: none;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 85px;
+        }
+
+        button {
+            width: 100%;
+            border: none;
+            background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+            color: white;
+            padding: 15px;
+            border-radius: 9px;
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 13px 0;
+            border-bottom: 1px solid #303044;
+            font-size: 12px;
+        }
+
+        .order-item span:last-child {
+            white-space: nowrap;
+            color: #c4b5fd;
+            font-weight: 600;
+        }
+
+        .total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 22px;
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .flash {
+            padding: 12px;
+            background: #35233c;
+            color: #f0abfc;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 12px;
+        }
+
+        @media(max-width: 750px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Checkout</h1>
+
+    <p class="subtitle">
+        Complete your details to place your order.
+    </p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="layout">
+
+        <div class="panel">
+
+            <h2>Delivery Information</h2>
+
+            <form method="POST">
+
+                <label>Your Name</label>
+
+                <input
+                    type="text"
+                    name="buyer_name"
+                    value="{{ user.username }}"
+                    required
+                >
+
+                <label>Phone Number</label>
+
+                <input
+                    type="tel"
+                    name="phone"
+                    placeholder="07XXXXXXXX"
+                    required
+                >
+
+                <label>Pickup or Delivery Details</label>
+
+                <textarea
+                    name="delivery_info"
+                    placeholder="Enter your preferred pickup point or delivery location"
+                    required
+                ></textarea>
+
+                <label>Payment Method</label>
+
+                <select name="payment_method" required>
+
+                    <option value="">Choose payment method</option>
+
+                    <option value="mpesa">M-Pesa</option>
+
+                    <option value="cash">Cash on Delivery / Pickup</option>
+
+                </select>
+
+                <button type="submit">
+                    Place My Order
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="panel">
+
+            <h2>Your Order</h2>
+
+            {% for item in items %}
+
+                <div class="order-item">
+
+                    <span>
+                        {{ item.product.name }} × {{ item.quantity }}
+                    </span>
+
+                    <span>
+                        KSh {{ "%.2f"|format(item.unit_price * item.quantity) }}
+                    </span>
+
+                </div>
+
+            {% endfor %}
+
+            <div class="total">
+
+                <span>Total</span>
+
+                <span>
+                    KSh {{ "%.2f"|format(subtotal) }}
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

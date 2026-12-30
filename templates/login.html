@@ -1,99 +1,641 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login - Laikipia Shikisha</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-  <style>
-    body {
-      margin: 0;
-      font-family: 'Poppins', sans-serif;
-      background: url("{{ url_for('static', filename='login-bg.jpg') }}") no-repeat center center fixed;
-      background-size: cover;
-      color: #fff;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      position: relative;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login | Laikipia Shikisha</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Poppins:wght@300;400;500;600;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --orange: #ff7518;
+    --purple: #a020f0;
+    --green: #c6ff42;
+    --pink: #ff3cac;
+    --dark: #10091c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px 15px;
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(circle at 10% 20%, #8b1bd655, transparent 35%),
+        radial-gradient(circle at 90% 80%, #ff751844, transparent 35%),
+        linear-gradient(135deg, #10091c, #211038, #10091c);
+}
+
+/* BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        radial-gradient(#ffffff33 1px, transparent 1px);
+    background-size: 35px 35px;
+    pointer-events: none;
+}
+
+.decoration {
+    position: fixed;
+    font-size: 3rem;
+    opacity: .5;
+    animation: float 5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.d1 { top: 10%; left: 8%; }
+.d2 { bottom: 12%; right: 8%; animation-delay: 1s; }
+.d3 { top: 15%; right: 15%; animation-delay: 2s; }
+.d4 { bottom: 15%; left: 12%; animation-delay: 3s; }
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(-10deg);
+    }
+    50% {
+        transform: translateY(-25px) rotate(10deg);
+    }
+}
+
+/* MAIN CARD */
+
+.login-container {
+    width: 100%;
+    max-width: 1050px;
+    min-height: 590px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    border-radius: 30px;
+    overflow: hidden;
+
+    position: relative;
+    z-index: 2;
+
+    background: rgba(28, 15, 44, .85);
+    backdrop-filter: blur(20px);
+
+    border: 1px solid #ff751855;
+
+    box-shadow:
+        0 0 40px #a020f033,
+        0 0 100px #ff751822;
+}
+
+/* LEFT PANEL */
+
+.welcome-panel {
+    padding: 55px 40px;
+
+    background:
+        linear-gradient(145deg, #32104e, #180d29 70%);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome-panel::after {
+    content: "";
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    border-radius: 50%;
+    background: #ff751822;
+
+    filter: blur(70px);
+
+    bottom: -100px;
+    right: -100px;
+}
+
+.brand {
+    font-family: 'Creepster', cursive;
+    color: var(--orange);
+
+    font-size: 3rem;
+    letter-spacing: 2px;
+
+    text-shadow: 0 0 20px #ff7518;
+
+    margin-bottom: 35px;
+}
+
+.welcome-panel h1 {
+    font-family: 'Fredoka', sans-serif;
+
+    font-size: 2.5rem;
+    line-height: 1.2;
+
+    margin-bottom: 20px;
+}
+
+.welcome-panel h1 span {
+    color: var(--green);
+}
+
+.welcome-panel p {
+    color: #cbbbdc;
+
+    line-height: 1.9;
+    font-size: .95rem;
+}
+
+.spooky-art {
+    font-size: 7rem;
+
+    margin-top: 35px;
+    text-align: center;
+
+    filter: drop-shadow(0 0 20px #ff7518);
+
+    animation: float 4s ease-in-out infinite;
+}
+
+.welcome-tag {
+    display: inline-block;
+
+    margin-top: 30px;
+
+    color: var(--green);
+    font-size: .8rem;
+    letter-spacing: 2px;
+}
+
+/* RIGHT PANEL */
+
+.login-panel {
+    padding: 55px 45px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.login-panel h2 {
+    font-family: 'Fredoka', sans-serif;
+
+    font-size: 2rem;
+    color: white;
+
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #bcaecb;
+    font-size: .85rem;
+
+    margin-bottom: 35px;
+}
+
+/* INPUTS */
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: .85rem;
+    font-weight: 500;
+
+    color: #e9d9f7;
+}
+
+.input-box {
+    position: relative;
+}
+
+.input-box .icon {
+    position: absolute;
+
+    left: 15px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    font-size: 1.1rem;
+}
+
+input {
+    width: 100%;
+
+    padding: 15px 48px;
+
+    background: #ffffff0c;
+
+    border: 1px solid #a020f055;
+    border-radius: 12px;
+
+    outline: none;
+
+    color: white;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: .9rem;
+
+    transition: .3s;
+}
+
+input::placeholder {
+    color: #9685a8;
+}
+
+input:focus {
+    border-color: var(--orange);
+
+    box-shadow: 0 0 15px #ff751833;
+
+    background: #ffffff12;
+}
+
+/* PASSWORD TOGGLE */
+
+.toggle-password {
+    position: absolute;
+
+    right: 15px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    cursor: pointer;
+
+    font-size: 1.1rem;
+    opacity: .8;
+
+    user-select: none;
+}
+
+/* OPTIONS */
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin: 5px 0 25px;
+
+    font-size: .8rem;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    color: #cbbbdc;
+}
+
+.remember input {
+    width: auto;
+    accent-color: var(--orange);
+    padding: 0;
+}
+
+.forgot {
+    color: var(--green);
+    text-decoration: none;
+}
+
+.forgot:hover {
+    color: var(--orange);
+}
+
+/* BUTTON */
+
+button {
+    width: 100%;
+
+    padding: 16px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: linear-gradient(120deg, #ff7518, #ff3cac);
+
+    color: white;
+
+    font-family: 'Fredoka', sans-serif;
+
+    font-size: 1.1rem;
+    font-weight: 600;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    box-shadow: 0 0 25px #ff751855;
+
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-4px);
+
+    box-shadow: 0 0 35px #ff751899;
+}
+
+button:active {
+    transform: scale(.97);
+}
+
+/* REGISTER LINK */
+
+.register-link {
+    text-align: center;
+
+    margin-top: 28px;
+
+    color: #bcaecb;
+
+    font-size: .85rem;
+}
+
+.register-link a {
+    color: var(--green);
+
+    font-weight: 700;
+
+    text-decoration: none;
+}
+
+.register-link a:hover {
+    color: var(--orange);
+}
+
+/* FOOTER */
+
+.small-footer {
+    text-align: center;
+
+    color: #82728f;
+
+    font-size: .72rem;
+
+    margin-top: 30px;
+}
+
+/* RESPONSIVENESS */
+
+@media(max-width: 800px) {
+
+    .login-container {
+        max-width: 500px;
+
+        grid-template-columns: 1fr;
     }
 
-    /* Overlay layer */
-    body::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(0,0,0,0.6);
-      z-index: 0;
+    .welcome-panel {
+        padding: 40px 30px;
+        text-align: center;
     }
 
-    .login-box {
-      background: rgba(0,0,0,0.7);
-      padding: 2rem;
-      border-radius: 10px;
-      box-shadow: 0 0 20px #00f0ff;
-      width: 100%;
-      max-width: 400px;
-      position: relative;
-      z-index: 1;
+    .brand {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
     }
 
-    h2 {
-      text-align: center;
-      margin-bottom: 1.5rem;
-      text-shadow: 0 0 10px #00f0ff;
+    .welcome-panel h1 {
+        font-size: 2rem;
     }
 
-    input {
-      width: 100%;
-      padding: 0.8rem;
-      margin: 0.5rem 0;
-      border: none;
-      border-radius: 5px;
-      outline: none;
+    .spooky-art {
+        font-size: 4rem;
+        margin-top: 15px;
     }
 
-    button {
-      width: 100%;
-      padding: 0.8rem;
-      margin-top: 1rem;
-      border: none;
-      border-radius: 25px;
-      background: #00f0ff;
-      color: #000;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 0 15px #00f0ff;
-      transition: transform 0.2s ease;
+    .welcome-tag {
+        margin-top: 15px;
     }
 
-    button:hover {
-      transform: scale(1.05);
+    .login-panel {
+        padding: 40px 30px;
+    }
+}
+
+@media(max-width: 400px) {
+
+    .login-panel {
+        padding: 35px 20px;
     }
 
-    .register-link {
-      text-align: center;
-      margin-top: 1rem;
+    .welcome-panel {
+        padding: 35px 20px;
     }
 
-    .register-link a {
-      color: #00f0ff;
-      text-decoration: none;
-    }
-  </style>
+}
+
+</style>
 </head>
+
 <body>
-  <div class="login-box">
-    <h2>Login</h2>
-    <form method="POST" action="/login">
-      <input type="email" name="email" placeholder="Email" required>
-      <input type="password" name="password" placeholder="Password" required>
-      <button type="submit">Login</button>
-    </form>
-    <div class="register-link">
-      Don’t have an account? <a href="/register">Register</a>
+
+<!-- FLOATING DECORATIONS -->
+
+<div class="decoration d1">🦇</div>
+<div class="decoration d2">🎃</div>
+<div class="decoration d3">👻</div>
+<div class="decoration d4">✨</div>
+
+
+<div class="login-container">
+
+    <!-- WELCOME PANEL -->
+
+    <div class="welcome-panel">
+
+        <div class="brand">
+            🎃 SHIKISHA
+        </div>
+
+        <h1>
+            Welcome<br>
+            Back to the<br>
+            <span>Marketplace!</span>
+        </h1>
+
+        <p>
+            Your favourite campus shopping destination
+            is waiting for you.
+
+            Discover new deals, connect with students
+            and continue your Shikisha experience!
+        </p>
+
+        <div class="spooky-art">
+            👻 🎃 🛍️
+        </div>
+
+        <div class="welcome-tag">
+            ✦ THE SCHOOL SHOPPING SPOT ✦
+        </div>
+
     </div>
-  </div>
+
+
+    <!-- LOGIN FORM -->
+
+    <div class="login-panel">
+
+        <h2>Welcome Back! 👋</h2>
+
+        <p class="subtitle">
+            Enter your details to access your account.
+        </p>
+
+
+        <form method="POST" action="/login">
+
+            <div class="form-group">
+
+                <label>Email Address</label>
+
+                <div class="input-box">
+
+                    <span class="icon">📧</span>
+
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                        autocomplete="email"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Password</label>
+
+                <div class="input-box">
+
+                    <span class="icon">🔒</span>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                        autocomplete="current-password"
+                    >
+
+                    <span
+                        class="toggle-password"
+                        onclick="togglePassword()"
+                        id="eye"
+                        title="Show or hide password"
+                    >👁️</span>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-options">
+
+                <label class="remember">
+
+                    <input type="checkbox" name="remember">
+
+                    Remember me
+
+                </label>
+
+                <a href="/forgot-password" class="forgot">
+                    Forgot password?
+                </a>
+
+            </div>
+
+
+            <button type="submit">
+                ENTER SHIKISHA 🚀
+            </button>
+
+        </form>
+
+
+        <div class="register-link">
+
+            New to the Shikisha family?
+
+            <a href="/register">Create Account</a>
+
+        </div>
+
+
+        <div class="small-footer">
+
+            🎃 © 2026 Laikipia Shikisha
+
+            <br><br>
+
+            Made with ❤️ for the campus community.
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function togglePassword() {
+
+    const password = document.getElementById("password");
+    const eye = document.getElementById("eye");
+
+    if (password.type === "password") {
+
+        password.type = "text";
+        eye.textContent = "🙈";
+
+    } else {
+
+        password.type = "password";
+        eye.textContent = "👁️";
+
+    }
+
+}
+
+</script>
+
 </body>
 </html>
